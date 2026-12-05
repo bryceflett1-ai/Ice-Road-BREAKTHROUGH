@@ -1,311 +1,442 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="viewport"
+ content="width=device-width,initial-scale=1,user-scalable=no">
 <title>ICE ROAD // Northern Haul</title>
 <style>
-:root{--bg:#050a12;--panel:#0b1524;--ice:#38bdf8;--danger:#f43f5e;--gold:#fbbf24;--green:#10b981;--text:#f8fafc;--muted:#64748b;}
-*{box-sizing:border-box;user-select:none;-webkit-user-select:none;margin:0;padding:0;font-family:monospace;}
-body{background:var(--bg);color:var(--text);height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden;}
-header{padding:10px 14px;background:var(--panel);border-bottom:1px solid #1e293b;display:flex;justify-content:space-between;align-items:center;}
-h1{font-size:15px;color:var(--ice);font-weight:900;}
-#rigStatus{font-size:10px;color:var(--muted);}
-.pro-badge{background:var(--gold);color:#000;font-weight:900;font-size:11px;padding:6px 10px;border-radius:6px;border:none;}
-.pro-badge.unlocked{background:var(--green);color:#022c22;}
-.hud{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:10px 14px;background:#08101c;}
-.stat{background:var(--panel);border:1px solid #1e293b;border-radius:8px;padding:8px;text-align:center;}
-.stat-label{font-size:10px;color:var(--muted);}
-.stat-val{font-size:18px;font-weight:900;margin-top:2px;}
-#potVal{color:var(--gold);}
-#bankVal{color:var(--green);}
-#distVal{color:var(--ice);}
-#canvasWrap{position:relative;flex:1;width:100%;overflow:hidden;}
-canvas{display:block;width:100%;height:100%;}
-#overlayMsg{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;background:rgba(5,10,18,0.82);text-align:center;padding:20px;pointer-events:none;transition:opacity 0.2s;}
-#overlayMsg h2{font-size:22px;margin-bottom:8px;}
-#overlayMsg p{font-size:13px;color:#cbd5e1;max-width:280px;line-height:1.4;}
-.controls{padding:12px 14px 16px;background:var(--panel);border-top:1px solid #1e293b;display:flex;flex-direction:column;gap:10px;}
-#gasBtn{width:100%;padding:20px;font-size:18px;font-weight:900;border-radius:12px;border:2px solid var(--ice);background:rgba(56,189,248,0.15);color:var(--text);}
-#gasBtn.active{background:var(--ice);color:#04101d;}
-.sub-actions{display:grid;grid-template-columns:1.4fr 1fr;gap:10px;}
-.btn-sub{padding:13px 10px;font-size:13px;font-weight:800;border-radius:10px;border:none;}
-#bankBtn{background:var(--green);color:#022c22;}
-#bankBtn:disabled{background:#1e293b;color:#475569;}
-#shareBtn{background:#1e293b;color:var(--text);border:1px solid #334155;}
-footer{text-align:center;font-size:10px;color:var(--muted);padding-bottom:6px;background:var(--panel);}
-#proModal{position:fixed;inset:0;background:rgba(2,6,14,0.92);display:none;justify-content:center;align-items:center;padding:20px;z-index:50;}
-.modal-card{background:#0f172a;border:1px solid #334155;border-radius:14px;padding:20px;width:100%;max-width:340px;text-align:center;}
-.modal-card h3{color:var(--gold);margin-bottom:8px;}
-.modal-card p{font-size:13px;color:#cbd5e1;margin-bottom:14px;}
-.pay-link{display:block;background:var(--gold);color:#000;font-weight:900;text-decoration:none;padding:12px;border-radius:8px;margin-bottom:12px;}
-.code-row{display:flex;gap:6px;margin-bottom:12px;}
-.code-row input{flex:1;padding:10px;border-radius:8px;border:1px solid #334155;background:#020617;color:#fff;text-align:center;text-transform:uppercase;}
-.code-row button{padding:10px 14px;border-radius:8px;border:none;background:var(--ice);color:#000;font-weight:800;}
-.close-modal{background:none;border:none;color:var(--muted);font-size:12px;text-decoration:underline;}
+*{
+ box-sizing:border-box;
+ user-select:none;
+ -webkit-user-select:none;
+ -webkit-touch-callout:none;
+ touch-action:manipulation;
+ margin:0;padding:0;
+ font-family:monospace;
+}
+html,body{
+ background:#050a12;color:#f8fafc;
+ height:100vh;height:100dvh;
+ display:flex;flex-direction:column;
+ overflow:hidden;
+}
+header{
+ padding:10px 14px;background:#0b1524;
+ border-bottom:1px solid #1e293b;
+ display:flex;justify-content:space-between;
+ align-items:center;
+}
+h1{font-size:15px;color:#38bdf8;font-weight:900}
+#rs{font-size:10px;color:#64748b}
+#pb{
+ background:#fbbf24;color:#000;
+ font-weight:900;font-size:11px;
+ padding:6px 10px;border-radius:6px;border:none;
+}
+#pb.on{background:#10b981;color:#022c22}
+.hud{
+ display:grid;grid-template-columns:repeat(3,1fr);
+ gap:8px;padding:10px 14px;background:#08101c;
+}
+.st{
+ background:#0b1524;border:1px solid #1e293b;
+ border-radius:8px;padding:8px;text-align:center;
+}
+.sl{font-size:10px;color:#64748b}
+.sv{font-size:18px;font-weight:900;margin-top:2px}
+#pv{color:#fbbf24}#bv{color:#10b981}#dv{color:#38bdf8}
+#cw{
+ position:relative;flex:1;width:100%;
+ overflow:hidden;touch-action:none;
+}
+canvas{display:block;width:100%;height:100%}
+#ov{
+ position:absolute;inset:0;
+ display:flex;flex-direction:column;
+ justify-content:center;align-items:center;
+ background:rgba(5,10,18,.82);
+ text-align:center;padding:20px;
+ pointer-events:none;transition:opacity .2s;
+}
+#ov h2{font-size:22px;margin-bottom:8px}
+#ov p{font-size:13px;color:#cbd5e1;max-width:280px}
+.ct{
+ padding:12px 14px 16px;background:#0b1524;
+ border-top:1px solid #1e293b;
+ display:flex;flex-direction:column;gap:10px;
+}
+#gb{
+ width:100%;padding:22px;
+ font-size:18px;font-weight:900;
+ border-radius:12px;border:2px solid #38bdf8;
+ background:rgba(56,189,248,.18);color:#f8fafc;
+ touch-action:none;
+}
+#gb.on{background:#38bdf8;color:#04101d}
+.sa{display:grid;grid-template-columns:1.4fr 1fr;gap:10px}
+.bs{
+ padding:13px 10px;font-size:13px;
+ font-weight:800;border-radius:10px;border:none;
+}
+#bb{background:#10b981;color:#022c22}
+#bb:disabled{background:#1e293b;color:#475569}
+#sb{
+ background:#1e293b;color:#f8fafc;
+ border:1px solid #334155;
+}
+footer{
+ text-align:center;font-size:10px;
+ color:#64748b;padding-bottom:6px;background:#0b1524;
+}
+#pm{
+ position:fixed;inset:0;background:rgba(2,6,14,.92);
+ display:none;justify-content:center;
+ align-items:center;padding:20px;z-index:50;
+}
+.mc{
+ background:#0f172a;border:1px solid #334155;
+ border-radius:14px;padding:20px;
+ width:100%;max-width:340px;text-align:center;
+}
+.mc h3{color:#fbbf24;margin-bottom:8px}
+.mc p{font-size:13px;color:#cbd5e1;margin-bottom:14px}
+.pl{
+ display:block;background:#fbbf24;color:#000;
+ font-weight:900;text-decoration:none;
+ padding:12px;border-radius:8px;margin-bottom:12px;
+}
+.cr{display:flex;gap:6px;margin-bottom:12px}
+.cr input{
+ flex:1;padding:10px;border-radius:8px;
+ border:1px solid #334155;background:#020617;
+ color:#fff;text-align:center;text-transform:uppercase;
+}
+.cr button{
+ padding:10px 14px;border-radius:8px;
+ border:none;background:#38bdf8;color:#000;
+ font-weight:800;
+}
+#cm{
+ background:none;border:none;color:#64748b;
+ font-size:12px;text-decoration:underline;
+}
 </style>
 </head>
-<body>
+<body oncontextmenu="return false">
 <header>
-<div><h1>ICE ROAD</h1><span id="rigStatus">STANDARD RIG // WINTER HAUL</span></div>
-<button id="proBtn" class="pro-badge">PRO RIG $5</button>
+ <div>
+  <h1>ICE ROAD</h1>
+  <span id="rs">STANDARD RIG // WINTER HAUL</span>
+ </div>
+ <button id="pb">PRO RIG $5</button>
 </header>
 <div class="hud">
-<div class="stat"><div class="stat-label">Haul Pot</div><div class="stat-val" id="potVal">$0</div></div>
-<div class="stat"><div class="stat-label">Best Bank</div><div class="stat-val" id="bankVal">$0</div></div>
-<div class="stat"><div class="stat-label">Ice Stress</div><div class="stat-val" id="distVal">0%</div></div>
+ <div class="st">
+  <div class="sl">Haul Pot</div>
+  <div class="sv" id="pv">$0</div>
+ </div>
+ <div class="st">
+  <div class="sl">Best Bank</div>
+  <div class="sv" id="bv">$0</div>
+ </div>
+ <div class="st">
+  <div class="sl">Ice Stress</div>
+  <div class="sv" id="dv">0%</div>
+ </div>
 </div>
-<div id="canvasWrap">
-<canvas id="game"></canvas>
-<div id="overlayMsg">
-<h2 id="msgTitle">HOLD TO FLOOR IT</h2>
-<p id="msgSub">Build speed to stack cash. RELEASE before Thin Ice zones or your rig breaks through!</p>
+<div id="cw">
+ <canvas id="g"></canvas>
+ <div id="ov">
+  <h2 id="mt">HOLD TO FLOOR IT</h2>
+  <p id="ms">Build speed to stack cash.
+   RELEASE before Thin Ice zones!</p>
+ </div>
 </div>
+<div class="ct">
+ <button id="gb">HOLD THROTTLE</button>
+ <div class="sa">
+  <button id="bb" class="bs" disabled>
+   BANK HAUL ($0)
+  </button>
+  <button id="sb" class="bs">FLEX SCORE</button>
+ </div>
 </div>
-<div class="controls">
-<button id="gasBtn">HOLD THROTTLE</button>
-<div class="sub-actions">
-<button id="bankBtn" class="btn-sub" disabled>BANK HAUL ($0)</button>
-<button id="shareBtn" class="btn-sub">FLEX SCORE</button>
-</div>
-</div>
-<footer>MADE BY BRYCE FLETT IN SANDY LAKE FIRST NATION</footer>
-<div id="proModal">
-<div class="modal-card">
-<h3>ICEBREAKER PRO PACK</h3>
-<p>Unlock the 8x8 Icebreaker Rig (40% less ice stress) + Thermal Sonar.</p>
-<a class="pay-link" href="https://paypal.me" target="_blank" rel="noopener">GET UNLOCK CODE - $5 CAD</a>
-<div class="code-row"><input id="codeInput" placeholder="ENTER CODE"><button id="redeemBtn">UNLOCK</button></div>
-<button class="close-modal" id="closeModal">Back to Ice Road</button>
-</div>
+<footer>MADE BY BRYCE FLETT IN SANDY LAKE FN</footer>
+<div id="pm">
+ <div class="mc">
+  <h3>ICEBREAKER PRO PACK</h3>
+  <p>8x8 Rig (40% less stress) + Thermal Sonar.</p>
+  <a class="pl" href="https://paypal.me"
+   target="_blank" rel="noopener">
+   GET UNLOCK CODE - $5 CAD</a>
+  <div class="cr">
+   <input id="ci" placeholder="ENTER CODE">
+   <button id="rb">UNLOCK</button>
+  </div>
+  <button id="cm">Back to Ice Road</button>
+ </div>
 </div>
 <script>
-(function(){
-var c=document.getElementById('game');
-var x=c.getContext('2d');
-var gas=document.getElementById('gasBtn');
-var bank=document.getElementById('bankBtn');
-var share=document.getElementById('shareBtn');
-var potEl=document.getElementById('potVal');
-var bankEl=document.getElementById('bankVal');
-var distEl=document.getElementById('distVal');
-var ov=document.getElementById('overlayMsg');
-var mT=document.getElementById('msgTitle');
-var mS=document.getElementById('msgSub');
-var proB=document.getElementById('proBtn');
-var proM=document.getElementById('proModal');
-var cMod=document.getElementById('closeModal');
-var redB=document.getElementById('redeemBtn');
-var cIn=document.getElementById('codeInput');
-var rigS=document.getElementById('rigStatus');
-var ac=null;
-function initA(){
-if(!ac){var AC=window.AudioContext||window.webkitAudioContext;if(AC)ac=new AC();}
-if(ac&&ac.state==='suspended')ac.resume();
+window.addEventListener('DOMContentLoaded',function(){
+var d=document,
+ c=d.getElementById('g'),
+ x=c.getContext('2d'),
+ gb=d.getElementById('gb'),
+ bb=d.getElementById('bb'),
+ sb=d.getElementById('sb'),
+ pv=d.getElementById('pv'),
+ bv=d.getElementById('bv'),
+ dv=d.getElementById('dv'),
+ ov=d.getElementById('ov'),
+ mt=d.getElementById('mt'),
+ ms=d.getElementById('ms'),
+ pb=d.getElementById('pb'),
+ pm=d.getElementById('pm'),
+ cm=d.getElementById('cm'),
+ rb=d.getElementById('rb'),
+ ci=d.getElementById('ci'),
+ rs=d.getElementById('rs'),
+ cw=d.getElementById('cw'),
+ ac=null;
+function ia(){
+ try{
+  if(!ac){
+   var A=window.AudioContext||window.webkitAudioContext;
+   if(A)ac=new A();
+  }
+  if(ac&&ac.state==='suspended')ac.resume();
+ }catch(e){}
 }
-function tone(f,t,d,v){
-if(!ac)return;
-var o=ac.createOscillator();
-var g=ac.createGain();
-o.type=t;
-o.frequency.value=f;
-g.gain.setValueAtTime(v||0.08,ac.currentTime);
-g.gain.exponentialRampToValueAtTime(0.001,ac.currentTime+d);
-o.connect(g);
-g.connect(ac.destination);
-o.start();
-o.stop(ac.currentTime+d);
+function tn(f,t,du,v){
+ if(!ac)return;
+ try{
+  var o=ac.createOscillator(),g=ac.createGain();
+  o.type=t;o.frequency.value=f;
+  g.gain.setValueAtTime(v||0.08,ac.currentTime);
+  g.gain.exponentialRampToValueAtTime(
+   0.001,ac.currentTime+du);
+  o.connect(g);g.connect(ac.destination);
+  o.start();o.stop(ac.currentTime+du);
+ }catch(e){}
 }
-var CODE="NORTH26";
-var isPro=localStorage.getItem('iceroad_pro')==='1';
-var best=Number(localStorage.getItem('iceroad_best')||0);
-function upUI(){
-if(isPro){
-proB.textContent="PRO ACTIVE";
-proB.classList.add('unlocked');
-rigS.textContent="8x8 ICEBREAKER // SONAR ON";
+var CD="NORTH26",pro=false,best=0;
+try{
+ pro=localStorage.getItem('ir_p')==='1';
+ best=Number(localStorage.getItem('ir_b')||0);
+}catch(e){}
+function uu(){
+ if(pro){
+  pb.textContent="PRO ACTIVE";
+  pb.classList.add('on');
+  rs.textContent="8x8 ICEBREAKER // SONAR ON";
+ }
+ bv.textContent="$"+best.toLocaleString();
 }
-bankEl.textContent="$"+best.toLocaleString();
-}
-upUI();
-proB.onclick=function(){if(!isPro)proM.style.display='flex';};
-cMod.onclick=function(){proM.style.display='none';};
-redB.onclick=function(){
-if(cIn.value.trim().toUpperCase()===CODE){
-isPro=true;
-localStorage.setItem('iceroad_pro','1');
-upUI();
-proM.style.display='none';
-tone(660,'triangle',0.3,0.15);
-}else{
-cIn.value='';
-cIn.placeholder='INVALID';
-tone(140,'sawtooth',0.25,0.15);
-}
-};
+uu();
+pb.addEventListener('click',function(){
+ if(!pro)pm.style.display='flex';
+});
+cm.addEventListener('click',function(){
+ pm.style.display='none';
+});
+rb.addEventListener('click',function(){
+ if(ci.value.trim().toUpperCase()===CD){
+  pro=true;
+  try{localStorage.setItem('ir_p','1');}catch(e){}
+  uu();pm.style.display='none';
+  tn(660,'triangle',0.3,0.15);
+ }else{
+  ci.value='';ci.placeholder='INVALID';
+  tn(140,'sawtooth',0.25,0.15);
+ }
+});
 var W=0,H=0;
-function rsz(){
-W=c.width=c.parentElement.clientWidth;
-H=c.height=c.parentElement.clientHeight;
+function rz(){
+ W=c.width=cw.clientWidth||window.innerWidth;
+ H=c.height=cw.clientHeight||320;
 }
-window.onresize=rsz;
-rsz();
-var st='IDLE',hold=false,spd=0,dist=0,pot=0,str=0,zones=[],cracks=[],nextZ=320,snow=[];
+window.addEventListener('resize',rz);
+rz();
+var st='IDLE',hd=false,sp=0,ds=0,pt=0,sr=0,
+ zn=[],ck=[],nz=320,sn=[];
 for(var i=0;i<40;i++){
-snow.push({x:Math.random()*400,y:Math.random()*800,r:Math.random()*2+1,s:Math.random()*1.5+0.5});
+ sn.push({
+  x:Math.random()*400,y:Math.random()*800,
+  r:Math.random()*2+1,s:Math.random()*1.5+0.5
+ });
 }
-function reset(){
-spd=2.2;dist=0;pot=0;str=0;zones=[];cracks=[];nextZ=320;
-st='RUNNING';
-ov.style.opacity='0';
-bank.disabled=false;
+function rst(){
+ sp=2.4;ds=0;pt=0;sr=0;zn=[];ck=[];nz=320;
+ st='RUNNING';ov.style.opacity='0';bb.disabled=false;
 }
-function spawnZ(){
-var l=140+Math.random()*130;
-zones.push({s:nextZ,e:nextZ+l,sev:0.7+Math.min(dist/8000,0.8)});
-nextZ+=l+220+Math.random()*200;
+function spz(){
+ var l=140+Math.random()*130;
+ zn.push({
+  s:nz,e:nz+l,
+  v:0.7+Math.min(ds/8000,0.8)
+ });
+ nz+=l+220+Math.random()*200;
 }
-function setH(v){
-initA();
-if(v&&st!=='RUNNING')reset();
-hold=v;
-if(v)gas.classList.add('active');else gas.classList.remove('active');
+function sh(v){
+ ia();
+ if(v&&st!=='RUNNING')rst();
+ hd=v;
+ if(v){
+  gb.classList.add('on');
+  gb.textContent='FLOORING IT...';
+ }else{
+  gb.classList.remove('on');
+  gb.textContent='HOLD THROTTLE';
+ }
 }
-gas.onpointerdown=function(e){e.preventDefault();setH(true);};
-gas.ontouchstart=function(e){e.preventDefault();setH(true);};
-window.onpointerup=function(){setH(false);};
-window.ontouchend=function(){setH(false);};
-window.onpointercancel=function(){setH(false);};
-bank.onclick=function(){
-if(st!=='RUNNING'||pot<=0)return;
-var b=Math.floor(pot);
-if(b>best){best=b;localStorage.setItem('iceroad_best',best);upUI();}
-st='BANKED';hold=false;gas.classList.remove('active');bank.disabled=true;
-mT.style.color='#10b981';
-mT.textContent='BANKED $'+b.toLocaleString()+'!';
-mS.textContent='Safe at depot. Hold Throttle for a fresh haul.';
+function dn(e){if(e)e.preventDefault();sh(true);}
+function up(e){if(e)e.preventDefault();sh(false);}
+gb.addEventListener('touchstart',dn,{passive:false});
+gb.addEventListener('touchend',up,{passive:false});
+gb.addEventListener('touchcancel',up,{passive:false});
+gb.addEventListener('mousedown',dn);
+cw.addEventListener('touchstart',dn,{passive:false});
+cw.addEventListener('touchend',up,{passive:false});
+window.addEventListener('mouseup',function(){
+ if(hd)sh(false);
+});
+bb.addEventListener('click',function(){
+ if(st!=='RUNNING'||pt<=0)return;
+ var b=Math.floor(pt);
+ if(b>best){
+  best=b;
+  try{localStorage.setItem('ir_b',best);}catch(e){}
+  uu();
+ }
+ st='BANKED';hd=false;
+ gb.classList.remove('on');
+ gb.textContent='HOLD THROTTLE';
+ bb.disabled=true;
+ mt.style.color='#10b981';
+ mt.textContent='BANKED $'+b.toLocaleString()+'!';
+ ms.textContent='Safe at depot. Hold for new haul.';
+ ov.style.opacity='1';
+ tn(520,'sine',0.15,0.12);
+ setTimeout(function(){tn(780,'sine',0.25,0.12);},110);
+});
+sb.addEventListener('click',function(){
+ var t='ICE ROAD // Best: $'+best.toLocaleString()
+  +' - Play: '+location.href;
+ if(navigator.share){
+  navigator.share({text:t}).catch(function(){});
+ }else if(navigator.clipboard){
+  navigator.clipboard.writeText(t);
+  sb.textContent='COPIED!';
+  setTimeout(function(){sb.textContent='FLEX SCORE';},1500);
+ }
+});
+var ls=performance.now();
+function lp(nw){
+ var dt=Math.min(0.05,(nw-ls)/1000);ls=nw;
+ for(var i=0;i<sn.length;i++){
+  var p=sn[i];
+  p.y+=p.s+(st==='RUNNING'?sp*0.6:0.4);
+  p.x-=0.6;
+  if(p.y>H){p.y=-5;p.x=Math.random()*W;}
+  if(p.x<0)p.x=W;
+ }
+ if(st==='RUNNING'){
+  var ms2=pro?12.5:11;
+  sp=hd?Math.min(ms2,sp+14*dt):Math.max(1.8,sp-11*dt);
+  ds+=sp*60*dt;
+  while(nz<ds+H+300)spz();
+  zn=zn.filter(function(z){return z.e>ds-150;});
+  var ty=ds+130,iz=null;
+  for(var j=0;j<zn.length;j++){
+   if(ty>=zn[j].s&&ty<=zn[j].e){iz=zn[j];break;}
+  }
+  if(iz&&sp>4.2){
+   var pf=pro?0.6:1;
+   sr=Math.min(100,sr+(sp-4.2)*iz.v*15*pf*dt);
+   if(Math.random()<0.35){
+    ck.push({
+     x:W/2+(Math.random()-0.5)*70,
+     y:H-130,r:8+Math.random()*18
+    });
+tn(110+Math.random()*60,'sawtooth',0.08,0.06);
+   }
+  }else{
+   sr=Math.max(0,sr-24*dt);
+  }
+  pt+=sp*(hd?1+sp*0.35:0.5)*8*dt;
+pv.textContent='$'+Math.floor(pt).toLocaleString();
+  dv.textContent=Math.floor(sr)+'%';
+  dv.style.color=sr>70?'#f43f5e':
+   (sr>35?'#fbbf24':'#38bdf8');
+  bb.textContent='BANK HAUL ($'
+   +Math.floor(pt).toLocaleString()+')';
+  if(sr>=100){
+   st='CRASHED';hd=false;
+   gb.classList.remove('on');
+   gb.textContent='HOLD THROTTLE';
+   bb.disabled=true;
+mt.style.color='#f43f5e';
+mt.textContent='ICE BROKE THROUGH!';
+ms.textContent='Lost $'
++Math.floor(pt).toLocaleString()
++'. Release over Thin Ice!';
 ov.style.opacity='1';
-tone(520,'sine',0.15,0.12);
-setTimeout(function(){tone(780,'sine',0.25,0.12);},110);
-};
-share.onclick=function(){
-var t='ICE ROAD // Best Bank: $'+best.toLocaleString()+' - Play free: '+location.href;
-if(navigator.share){navigator.share({text:t}).catch(function(){});}
-else if(navigator.clipboard){
-navigator.clipboard.writeText(t);
-share.textContent='COPIED!';
-setTimeout(function(){share.textContent='FLEX SCORE';},1500);
-}
-};
-var last=performance.now();
-function loop(now){
-var dt=Math.min(0.05,(now-last)/1000);
-last=now;
-for(var i=0;i<snow.length;i++){
-var p=snow[i];
-p.y+=p.s+(st==='RUNNING'?spd*0.6:0.4);
-p.x-=0.6;
-if(p.y>H){p.y=-5;p.x=Math.random()*W;}
-if(p.x<0)p.x=W;
-}
-if(st==='RUNNING'){
-var maxS=isPro?12.5:11;
-spd=hold?Math.min(maxS,spd+14*dt):Math.max(1.8,spd-11*dt);
-dist+=spd*60*dt;
-while(nextZ<dist+H+300)spawnZ();
-zones=zones.filter(function(z){return z.e>dist-150;});
-var ty=dist+130;
-var inZ=null;
-for(var j=0;j<zones.length;j++){if(ty>=zones[j].s&&ty<=zones[j].e){inZ=zones[j];break;}}
-if(inZ&&spd>4.2){
-str=Math.min(100,str+(spd-4.2)*inZ.sev*15*(isPro?0.6:1)*dt);
-if(Math.random()<0.35){
-cracks.push({x:W/2+(Math.random()-0.5)*70,y:H-130,r:8+Math.random()*18});
-tone(110+Math.random()*60,'sawtooth',0.08,0.06);
-}
-}else{
-str=Math.max(0,str-24*dt);
-}
-pot+=spd*(hold?1+spd*0.35:0.5)*8*dt;
-potEl.textContent='$'+Math.floor(pot).toLocaleString();
-distEl.textContent=Math.floor(str)+'%';
-distEl.style.color=str>70?'#f43f5e':(str>35?'#fbbf24':'#38bdf8');
-
-bank.textContent='BANK HAUL ($'+Math.floor(pot).toLocaleString()+')';
-if(str>=100){
-st='CRASHED';hold=false;gas.classList.remove('active');bank.disabled=true;
-mT.style.color='#f43f5e';
-mT.textContent='ICE BROKE THROUGH!';
-mS.textContent='Lost $'+Math.floor(pot).toLocaleString()+'. Release over Thin Ice!';
-ov.style.opacity='1';
-tone(85,'sawtooth',0.45,0.2);
+tn(85,'sawtooth',0.45,0.2);
 }
 }
-x.fillStyle='#061120';
-x.fillRect(0,0,W,H);
-var rw=Math.min(220,W0.62);
-var rx=(W-rw)/2;
-x.fillStyle='#0c223d';
-x.fillRect(rx,0,rw,H);
-x.strokeStyle='#38bdf8';
-x.lineWidth=3;
+x.fillStyle='#061120';x.fillRect(0,0,W,H);
+var rw=Math.min(220,W0.62),rx=(W-rw)/2;
+x.fillStyle='#0c223d';x.fillRect(rx,0,rw,H);
+x.strokeStyle='#38bdf8';x.lineWidth=3;
 x.beginPath();
 x.moveTo(rx,0);x.lineTo(rx,H);
 x.moveTo(rx+rw,0);x.lineTo(rx+rw,H);
 x.stroke();
 x.strokeStyle='rgba(148,163,184,0.25)';
-x.setLineDash([24,28]);
-x.lineDashOffset=-dist;
-x.beginPath();
-x.moveTo(W/2,0);x.lineTo(W/2,H);
-x.stroke();
-x.setLineDash([]);
-for(var k=0;k<zones.length;k++){
-var z=zones[k];
-var yb=H-(z.s-dist);
-var yt=H-(z.e-dist);
-var h=yb-yt;
-x.fillStyle=isPro?'rgba(244,63,94,0.34)':'rgba(244,63,94,0.22)';
+x.setLineDash([24,28]);x.lineDashOffset=-ds;
+x.beginPath();x.moveTo(W/2,0);x.lineTo(W/2,H);
+x.stroke();x.setLineDash([]);
+for(var k=0;k<zn.length;k++){
+var z=zn[k],yb=H-(z.s-ds),yt=H-(z.e-ds),h=yb-yt;
+x.fillStyle=pro?'rgba(244,63,94,0.34)':
+'rgba(244,63,94,0.22)';
 x.fillRect(rx+3,yt,rw-6,h);
-x.strokeStyle='#f43f5e';
-x.lineWidth=2;
+x.strokeStyle='#f43f5e';x.lineWidth=2;
 x.strokeRect(rx+3,yt,rw-6,h);
 x.fillStyle='#fda4af';
-x.font='bold 11px monospace';
-x.textAlign='center';
+x.font='bold 11px monospace';x.textAlign='center';
 x.fillText('THIN ICE - COAST',W/2,yt+h/2+4);
 }
-x.strokeStyle='rgba(255,255,255,0.55)';
-x.lineWidth=1.5;
-for(var m=0;m<cracks.length;m++){
-var kr=cracks[m];
-kr.y+=spd;
+x.strokeStyle='rgba(255,255,255,0.55)';x.lineWidth=1.5;
+for(var m=0;m<ck.length;m++){
+var kr=ck[m];kr.y+=sp;
 x.beginPath();
 x.moveTo(kr.x-kr.r,kr.y);
 x.lineTo(kr.x+kr.r,kr.y+kr.r0.5);
 x.stroke();
 }
-cracks=cracks.filter(function(kr){return kr.y<H+40;});
-var tx=W/2,ty=H-130,sh=str>40?(Math.random()-0.5)(str/14):0;
+ck=ck.filter(function(kr){return kr.y<H+40;});
+var tx=W/2,ty=H-130,
+shk=sr>40?(Math.random()-0.5)(sr/14):0;
 var g=x.createLinearGradient(tx,ty-25,tx,ty-170);
-g.addColorStop(0,isPro?'rgba(251,191,36,0.32)':'rgba(186,230,253,0.25)');
+g.addColorStop(0,pro?'rgba(251,191,36,0.32)':
+'rgba(186,230,253,0.25)');
 g.addColorStop(1,'rgba(186,230,253,0)');
-x.fillStyle=g;
-x.beginPath();
-x.moveTo(tx-14,ty-25);x.lineTo(tx-55,ty-170);x.lineTo(tx+55,ty-170);x.lineTo(tx+14,ty-25);
+x.fillStyle=g;x.beginPath();
+x.moveTo(tx-14,ty-25);x.lineTo(tx-55,ty-170);
+x.lineTo(tx+55,ty-170);x.lineTo(tx+14,ty-25);
 x.fill();
-x.fillStyle=isPro?'#f59e0b':'#e2e8f0';
-x.fillRect(tx-14+sh,ty-10,28,44);
-x.fillStyle=isPro?'#b45309':'#38bdf8';
-x.fillRect(tx-12+sh,ty-28,24,16);
+x.fillStyle=pro?'#f59e0b':'#e2e8f0';
+x.fillRect(tx-14+shk,ty-10,28,44);
+x.fillStyle=pro?'#b45309':'#38bdf8';
+x.fillRect(tx-12+shk,ty-28,24,16);
 x.fillStyle='rgba(255,255,255,0.7)';
-for(var n=0;n<snow.length;n++){
-var sn=snow[n];
-x.beginPath();
-x.arc(sn.x,sn.y,sn.r,0,Math.PI2);
-x.fill();
+for(var n=0;n<sn.length;n++){
+var q=sn[n];x.beginPath();
+x.arc(q.x,q.y,q.r,0,Math.PI2);x.fill();
 }
-requestAnimationFrame(loop);
+requestAnimationFrame(lp);
 }
-requestAnimationFrame(loop);
-})();
+requestAnimationFrame(lp);
+});
