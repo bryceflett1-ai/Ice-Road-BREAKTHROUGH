@@ -1,0 +1,48 @@
+ICE ROAD // Northern Haul
+
+*{box-sizing:border-box;user-select:none;-webkit-user-select:none;margin:0;padding:0;font-family:monospace}
+body{background:#050a12;color:#f8fafc;height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+header{padding:10px 14px;background:#0b1524;border-bottom:1px solid #1e293b;display:flex;justify-content:space-between;align-items:center}
+h1{font-size:15px;color:#38bdf8;font-weight:900}
+#rs{font-size:10px;color:#64748b}
+#pb{background:#fbbf24;color:#000;font-weight:900;font-size:11px;padding:6px 10px;border-radius:6px;border:none}
+#pb.on{background:#10b981;color:#022c22}
+.hud{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:10px 14px;background:#08101c}
+.st{background:#0b1524;border:1px solid #1e293b;border-radius:8px;padding:8px;text-align:center}
+.sl{font-size:10px;color:#64748b}
+.sv{font-size:18px;font-weight:900;margin-top:2px}
+#pv{color:#fbbf24}#bv{color:#10b981}#dv{color:#38bdf8}
+#cw{position:relative;flex:1;width:100%;overflow:hidden}
+canvas{display:block;width:100%;height:100%}
+#ov{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;background:rgba(5,10,18,.82);text-align:center;padding:20px;pointer-events:none;transition:opacity .2s}
+#ov h2{font-size:22px;margin-bottom:8px}
+#ov p{font-size:13px;color:#cbd5e1;max-width:280px}
+.ct{padding:12px 14px 16px;background:#0b1524;border-top:1px solid #1e293b;display:flex;flex-direction:column;gap:10px}
+#gb{width:100%;padding:20px;font-size:18px;font-weight:900;border-radius:12px;border:2px solid #38bdf8;background:rgba(56,189,248,.15);color:#f8fafc}
+#gb.on{background:#38bdf8;color:#04101d}
+.sa{display:grid;grid-template-columns:1.4fr 1fr;gap:10px}
+.bs{padding:13px 10px;font-size:13px;font-weight:800;border-radius:10px;border:none}
+#bb{background:#10b981;color:#022c22}#bb:disabled{background:#1e293b;color:#475569}
+#sb{background:#1e293b;color:#f8fafc;border:1px solid #334155}
+footer{text-align:center;font-size:10px;color:#64748b;padding-bottom:6px;background:#0b1524}
+#pm{position:fixed;inset:0;background:rgba(2,6,14,.92);display:none;justify-content:center;align-items:center;padding:20px;z-index:50}
+.mc{background:#0f172a;border:1px solid #334155;border-radius:14px;padding:20px;width:100%;max-width:340px;text-align:center}
+.mc h3{color:#fbbf24;margin-bottom:8px}.mc p{font-size:13px;color:#cbd5e1;margin-bottom:14px}
+.pl{display:block;background:#fbbf24;color:#000;font-weight:900;text-decoration:none;padding:12px;border-radius:8px;margin-bottom:12px}
+.cr{display:flex;gap:6px;margin-bottom:12px}
+.cr input{flex:1;padding:10px;border-radius:8px;border:1px solid #334155;background:#020617;color:#fff;text-align:center;text-transform:uppercase}
+.cr button{padding:10px 14px;border-radius:8px;border:none;background:#38bdf8;color:#000;font-weight:800}
+#cm{background:none;border:none;color:#64748b;font-size:12px;text-decoration:underline}
+
+
+ICE ROADSTANDARD RIG // WINTER HAULPRO RIG $5
+Haul Pot$0
+Best Bank$0
+Ice Stress0%
+
+HOLD TO FLOOR ITBuild speed to stack cash. RELEASE before Thin Ice zones!
+HOLD THROTTLEBANK HAUL ($0)FLEX SCORE
+MADE BY BRYCE FLETT IN SANDY LAKE FN
+ICEBREAKER PRO PACK8x8 Rig (40% less stress) + Thermal Sonar.GET UNLOCK CODE - $5 CADUNLOCKBack to Ice Road
+
+(function(){var d=document,c=d.getElementById('g'),x=c.getContext('2d'),gb=d.getElementById('gb'),bb=d.getElementById('bb'),sb=d.getElementById('sb'),pv=d.getElementById('pv'),bv=d.getElementById('bv'),dv=d.getElementById('dv'),ov=d.getElementById('ov'),mt=d.getElementById('mt'),ms=d.getElementById('ms'),pb=d.getElementById('pb'),pm=d.getElementById('pm'),cm=d.getElementById('cm'),rb=d.getElementById('rb'),ci=d.getElementById('ci'),rs=d.getElementById('rs'),ac=null,dl=String.fromCharCode(36);function ia(){if(!ac){var A=window.AudioContext||window.webkitAudioContext;if(A)ac=new A();}if(ac&&ac.state==='suspended')ac.resume();}function tn(f,t,du,v){if(!ac)return;var o=ac.createOscillator(),g=ac.createGain();o.type=t;o.frequency.value=f;g.gain.setValueAtTime(v||0.08,ac.currentTime);g.gain.exponentialRampToValueAtTime(0.001,ac.currentTime+du);o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+du);}var CD="NORTH26",pro=localStorage.getItem('ir_p')==='1',best=Number(localStorage.getItem('ir_b')||0);function uu(){if(pro){pb.textContent="PRO ACTIVE";pb.classList.add('on');rs.textContent="8x8 ICEBREAKER // SONAR ON";}bv.textContent=dl+best.toLocaleString();}uu();pb.onclick=function(){if(!pro)pm.style.display='flex';};cm.onclick=function(){pm.style.display='none';};rb.onclick=function(){if(ci.value.trim().toUpperCase()===CD){pro=true;localStorage.setItem('ir_p','1');uu();pm.style.display='none';tn(660,'triangle',0.3,0.15);}else{ci.value='';ci.placeholder='INVALID';tn(140,'sawtooth',0.25,0.15);}};var W=0,H=0;function rz(){W=c.width=c.parentElement.clientWidth;H=c.height=c.parentElement.clientHeight;}window.onresize=rz;rz();var st='IDLE',hd=false,sp=0,ds=0,pt=0,sr=0,zn=[],ck=[],nz=320,sn=[];for(var i=0;i<40;i++){sn.push({x:Math.random()400,y:Math.random()800,r:Math.random()2+1,s:Math.random()1.5+0.5});}function rst(){sp=2.2;ds=0;pt=0;sr=0;zn=[];ck=[];nz=320;st='RUNNING';ov.style.opacity='0';bb.disabled=false;}function spz(){var l=140+Math.random()130;zn.push({s:nz,e:nz+l,v:0.7+Math.min(ds/8000,0.8)});nz+=l+220+Math.random()200;}function sh(v){ia();if(v&&st!=='RUNNING')rst();hd=v;if(v)gb.classList.add('on');else gb.classList.remove('on');}gb.onpointerdown=function(e){e.preventDefault();sh(true);};gb.ontouchstart=function(e){e.preventDefault();sh(true);};window.onpointerup=function(){sh(false);};window.ontouchend=function(){sh(false);};window.onpointercancel=function(){sh(false);};bb.onclick=function(){if(st!=='RUNNING'||pt<=0)return;var b=Math.floor(pt);if(b>best){best=b;localStorage.setItem('ir_b',best);uu();}st='BANKED';hd=false;gb.classList.remove('on');bb.disabled=true;mt.style.color='#10b981';mt.textContent='BANKED '+dl+b.toLocaleString()+'!';ms.textContent='Safe at depot. Hold for new haul.';ov.style.opacity='1';tn(520,'sine',0.15,0.12);setTimeout(function(){tn(780,'sine',0.25,0.12);},110);};sb.onclick=function(){var t='ICE ROAD // Best: '+dl+best.toLocaleString()+' - Play: '+location.href;if(navigator.share){navigator.share({text:t}).catch(function(){});}else if(navigator.clipboard){navigator.clipboard.writeText(t);sb.textContent='COPIED!';setTimeout(function(){sb.textContent='FLEX SCORE';},1500);}};var ls=performance.now();function lp(nw){var dt=Math.min(0.05,(nw-ls)/1000);ls=nw;for(var i=0;i<sn.length;i++){var p=sn[i];p.y+=p.s+(st==='RUNNING'?sp0.6:0.4);p.x-=0.6;if(p.y>H){p.y=-5;p.x=Math.random()W;}if(p.x<0)p.x=W;}if(st==='RUNNING'){var ms2=pro?12.5:11;sp=hd?Math.min(ms2,sp+14dt):Math.max(1.8,sp-11dt);ds+=sp60dt;while(nz<ds+H+300)spz();zn=zn.filter(function(z){return z.e>ds-150;});var ty=ds+130,iz=null;for(var j=0;j<zn.length;j++){if(ty>=zn[j].s&&ty<=zn[j].e){iz=zn[j];break;}}if(iz&&sp>4.2){var pf=pro?0.6:1;sr=Math.min(100,sr+(sp-4.2)iz.v15pfdt);if(Math.random()<0.35){ck.push({x:W/2+(Math.random()-0.5)70,y:H-130,r:8+Math.random()18});tn(110+Math.random()60,'sawtooth',0.08,0.06);}}else{sr=Math.max(0,sr-24dt);}pt+=sp(hd?1+sp0.35:0.5)8dt;pv.textContent=dl+Math.floor(pt).toLocaleString();dv.textContent=Math.floor(sr)+'%';dv.style.color=sr>70?'#f43f5e':(sr>35?'#fbbf24':'#38bdf8');bb.textContent='BANK HAUL ('+dl+Math.floor(pt).toLocaleString()+')';if(sr>=100){st='CRASHED';hd=false;gb.classList.remove('on');bb.disabled=true;mt.style.color='#f43f5e';mt.textContent='ICE BROKE THROUGH!';ms.textContent='Lost '+dl+Math.floor(pt).toLocaleString()+'. Release over Thin Ice!';ov.style.opacity='1';tn(85,'sawtooth',0.45,0.2);}}x.fillStyle='#061120';x.fillRect(0,0,W,H);var rw=Math.min(220,W0.62),rx=(W-rw)/2;x.fillStyle='#0c223d';x.fillRect(rx,0,rw,H);x.strokeStyle='#38bdf8';x.lineWidth=3;x.beginPath();x.moveTo(rx,0);x.lineTo(rx,H);x.moveTo(rx+rw,0);x.lineTo(rx+rw,H);x.stroke();x.strokeStyle='rgba(148,163,184,0.25)';x.setLineDash(new Array(24,28));x.lineDashOffset=-ds;x.beginPath();x.moveTo(W/2,0);x.lineTo(W/2,H);x.stroke();x.setLineDash(new Array());for(var k=0;k<zn.length;k++){var z=zn[k],yb=H-(z.s-ds),yt=H-(z.e-ds),h=yb-yt;x.fillStyle=pro?'rgba(244,63,94,0.34)':'rgba(244,63,94,0.22)';x.fillRect(rx+3,yt,rw-6,h);x.strokeStyle='#f43f5e';x.lineWidth=2;x.strokeRect(rx+3,yt,rw-6,h);x.fillStyle='#fda4af';x.font='bold 11px monospace';x.textAlign='center';x.fillText('THIN ICE - COAST',W/2,yt+h/2+4);}x.strokeStyle='rgba(255,255,255,0.55)';x.lineWidth=1.5;for(var m=0;m<ck.length;m++){var kr=ck[m];kr.y+=sp;x.beginPath();x.moveTo(kr.x-kr.r,kr.y);x.lineTo(kr.x+kr.r,kr.y+kr.r0.5);x.stroke();}ck=ck.filter(function(kr){return kr.y<H+40;});var tx=W/2,ty=H-130,shk=sr>40?(Math.random()-0.5)(sr/14):0;var g=x.createLinearGradient(tx,ty-25,tx,ty-170);g.addColorStop(0,pro?'rgba(251,191,36,0.32)':'rgba(186,230,253,0.25)');g.addColorStop(1,'rgba(186,230,253,0)');x.fillStyle=g;x.beginPath();x.moveTo(tx-14,ty-25);x.lineTo(tx-55,ty-170);x.lineTo(tx+55,ty-170);x.lineTo(tx+14,ty-25);x.fill();x.fillStyle=pro?'#f59e0b':'#e2e8f0';x.fillRect(tx-14+shk,ty-10,28,44);x.fillStyle=pro?'#b45309':'#38bdf8';x.fillRect(tx-12+shk,ty-28,24,16);x.fillStyle='rgba(255,255,255,0.7)';for(var n=0;n<sn.length;n++){var q=sn[n];x.beginPath();x.arc(q.x,q.y,q.r,0,Math.PI2);x.fill();}requestAnimationFrame(lp);}requestAnimationFrame(lp);})();
